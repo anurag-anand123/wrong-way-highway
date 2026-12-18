@@ -757,3 +757,168 @@ main h3,
 @media (min-width: 701px) { .sticky-download { display: none !important; } }
 @media (max-width: 700px) { body:has(.sticky-download.is-visible) footer { padding-bottom: 88px; } }
 @media (prefers-reduced-motion: reduce) { .sticky-download, .store-badges a { transition: none; } }
+
+/* ============================================================
+   Landing page visual identity: night highway.
+   Scoped to body.home so the support, press and beta pages keep their look.
+   ============================================================ */
+.home {
+    --asphalt: #161a21;
+    --asphalt-raised: #1f2530;
+    --asphalt-edge: #2e3646;
+    --paint: #f4f2ea;
+    --lane-yellow: #ffd84d;
+    --lane-yellow-deep: #b8901a;
+    --text-soft: #b4bfce;
+    --link: #8fc1ff;
+    background:
+        radial-gradient(120% 60% at 50% 0%, #1d2330 0%, transparent 60%),
+        var(--asphalt);
+    color: var(--paint);
+}
+.home a:focus-visible, .home button:focus-visible, .home summary:focus-visible,
+.home .shot-link:focus-visible, .home [tabindex="0"]:focus-visible { outline: 3px solid var(--lane-yellow); outline-offset: 5px; }
+
+/* Header and footer */
+.home header { background: #11141a; border-bottom: 1px solid var(--asphalt-edge); }
+.home .brand { color: var(--paint); font-family: "Jersey 10", Impact, sans-serif; font-weight: 400; font-size: 26px; letter-spacing: .03em; }
+.home nav a { color: var(--text-soft); }
+.home nav a:hover { color: var(--paint); }
+.home .nav-action { color: #142033; background: var(--lane-yellow); padding: 6px 12px; border-radius: 8px; }
+.home .nav-action:hover { color: #142033; background: #ffe57f; text-decoration: none; }
+.home footer { border-top: 1px solid var(--asphalt-edge); background: #11141a; }
+.home .footer-inner { color: #8d98a8; }
+.home .footer-links a { color: var(--text-soft); }
+
+/* Hero sits on the road: a double yellow centre line marks its edge. */
+.home .hero-banner { border-bottom: 10px double var(--lane-yellow); }
+
+/* Lane-stripe dividers between sections */
+.lane-divider {
+    width: min(1040px, calc(100% - 40px));
+    height: 6px;
+    margin: 72px auto 0;
+    border-radius: 3px;
+    background: repeating-linear-gradient(90deg, var(--paint) 0 46px, transparent 46px 86px);
+    opacity: .5;
+}
+@media (max-width: 700px) { .lane-divider { margin-top: 48px; } }
+.home .home-gallery { border-top: 0; padding-top: 0; }
+
+/* Chunky pixel headings with a hard drop shadow, like the game's UI. */
+.home main h2, .home main h3 { color: var(--paint); }
+.home .content-section h2, .home .home-gallery h2, .home .developer-copy h2 {
+    text-shadow: 3px 3px 0 #000, 5px 5px 0 #0007;
+    font-size: clamp(36px, 5vw, 54px);
+    line-height: 1.02;
+}
+.home .eyebrow, .home .developer-label { color: var(--lane-yellow); }
+.home .section-intro, .home .gallery-intro, .home .home-gallery figcaption,
+.home .feature-grid p, .home .trailer-panel p, .home .faq-section details p,
+.home .closing-cta > p:not(.eyebrow), .home .developer-copy p:not(.developer-label) { color: var(--text-soft); }
+.home .gallery-subheading { color: var(--paint); }
+
+/* Primary buttons look like yellow road signs with a pressed edge. */
+.home .primary-link {
+    background: var(--lane-yellow); color: #142033;
+    box-shadow: 0 5px 0 var(--lane-yellow-deep);
+    transition: transform .1s ease, box-shadow .1s ease;
+}
+.home .primary-link:hover { background: #ffe57f; }
+.home .primary-link:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--lane-yellow-deep); }
+
+/* Feature cards: in-game art instead of numbers. */
+.home .feature-grid article {
+    border: 1px solid var(--asphalt-edge); border-top: 4px solid var(--lane-yellow);
+    background: var(--asphalt-raised); border-radius: 14px; padding: 0 0 22px; overflow: hidden;
+}
+.home .feature-grid h3, .home .feature-grid p { padding-inline: 20px; }
+.home .feature-grid h3 { margin-top: 18px; }
+.feature-art { display: block; aspect-ratio: 16 / 10; overflow: hidden; background: #0d1015; }
+.feature-art img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+.feature-art-dodge img { object-position: 50% 55%; }
+.feature-art-shield img { object-position: 50% 60%; }
+.feature-art-waves img { object-position: 50% 40%; }
+.home .feature-grid article:hover .feature-art img { transform: scale(1.06); }
+
+/* Trailer: a big thumbnail with a play button. */
+.home .trailer-panel {
+    display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 32px;
+    background: var(--asphalt-raised); border: 1px solid var(--asphalt-edge); border-radius: 16px; padding: 28px;
+}
+.trailer-thumb {
+    position: relative; display: block; width: 100%; padding: 0; border: 0; border-radius: 12px; overflow: hidden;
+    background: #000; color: #fff; text-decoration: none; cursor: pointer; aspect-ratio: 1024 / 500;
+}
+.trailer-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; opacity: .8; transition: opacity .2s ease, transform .4s ease; }
+.trailer-thumb:hover img { opacity: .95; transform: scale(1.03); }
+.play-badge {
+    position: absolute; left: 50%; top: 50%; width: 84px; height: 84px; margin: -42px 0 0 -42px;
+    border-radius: 50%; background: var(--lane-yellow); box-shadow: 0 6px 0 var(--lane-yellow-deep), 0 10px 30px #0008;
+    transition: transform .15s ease;
+}
+.play-badge::after {
+    content: ""; position: absolute; left: 33px; top: 25px;
+    border-style: solid; border-width: 17px 0 17px 28px; border-color: transparent transparent transparent #142033;
+}
+.trailer-thumb:hover .play-badge { transform: scale(1.08); }
+.trailer-label {
+    position: absolute; left: 14px; bottom: 12px; padding: 4px 10px; border-radius: 6px;
+    background: #000b; font-family: "Jersey 10", Impact, sans-serif; font-size: 22px; letter-spacing: .02em;
+}
+
+/* Gallery: device bezels in swipeable rows. */
+.home .screenshot-grid {
+    display: flex; gap: 22px; justify-content: safe center; align-items: flex-end;
+    overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 20px;
+    padding: 6px 4px 18px; scrollbar-width: thin; scrollbar-color: var(--asphalt-edge) transparent;
+}
+.home .screenshot-grid figure { flex: none; scroll-snap-align: center; }
+.home .image-frame {
+    display: block; width: fit-content; aspect-ratio: auto; height: auto; padding: 9px;
+    background: #0b0d11; border: 2px solid #3a4253; border-radius: 26px;
+    box-shadow: 0 18px 40px #0009, inset 0 0 0 1px #000;
+}
+.home .more-shots { --shot-height: 330px; }
+.home .home-gallery .image-frame img { width: auto; height: var(--shot-height, 420px); max-height: none; border-radius: 18px; background: #000; }
+.home .shot-link { border-radius: 26px; transition: transform .2s ease; }
+.home .shot-link:hover { transform: translateY(-4px); }
+.home .enlarge-hint { right: 18px; bottom: 18px; background: var(--lane-yellow); color: #142033; }
+.home .home-gallery figcaption { text-align: center; }
+.swipe-hint { display: none; color: var(--lane-yellow); font-weight: 650; }
+.home .promo-figure img { background: #0d1015; border-radius: 14px; }
+
+/* Developer, FAQ and closing call to action */
+.home .developer-section { background: var(--asphalt-raised); border-color: var(--asphalt-edge); }
+.home .developer-copy a { color: var(--link); }
+.home .developer-links { border-top-color: var(--asphalt-edge); }
+.home .developer-milestone strong {
+    color: var(--lane-yellow); font-family: "Jersey 10", Impact, sans-serif; font-weight: 400;
+    font-size: 56px; letter-spacing: .02em; text-shadow: 3px 3px 0 #000;
+}
+.home .developer-milestone span { color: var(--text-soft); }
+.home .faq-section details { border-bottom-color: var(--asphalt-edge); }
+.home .faq-section summary { color: var(--paint); }
+.home .faq-section summary::marker { color: var(--lane-yellow); }
+.home .faq-section a { color: var(--link); }
+.home .closing-cta {
+    position: relative; overflow: hidden;
+    background:
+        linear-gradient(#161a21e6, #161a21e6),
+        url("images/web/featured-graphics.jpg") center / cover;
+    border: 1px solid var(--asphalt-edge); border-bottom: 10px double var(--lane-yellow);
+}
+
+@media (max-width: 700px) {
+    .home .trailer-panel { grid-template-columns: 1fr; padding: 20px; gap: 20px; }
+    .home .screenshot-grid { justify-content: flex-start; margin-inline: -20px; padding-inline: 20px; }
+    .home .featured-shots { --shot-height: min(70vh, 460px); }
+    .home .more-shots { --shot-height: min(56vh, 380px); }
+    .swipe-hint { display: inline; }
+    .play-badge { width: 68px; height: 68px; margin: -34px 0 0 -34px; }
+    .play-badge::after { left: 27px; top: 20px; border-width: 14px 0 14px 23px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .home .primary-link, .feature-art img, .trailer-thumb img, .play-badge, .home .shot-link { transition: none; }
+    .home .feature-grid article:hover .feature-art img, .trailer-thumb:hover img, .home .shot-link:hover { transform: none; }
+}

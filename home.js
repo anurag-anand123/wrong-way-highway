@@ -9,13 +9,6 @@
   }
   document.querySelectorAll('[data-event]').forEach(link => link.addEventListener('click', () => track(link.dataset.event)));
   if (config) {
-    const label = new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' }).format(new Date(config.launchDate + 'T12:00:00Z'));
-    document.querySelectorAll('time[datetime]').forEach(time => { time.dateTime = config.launchDate; time.textContent = label; });
-    if (config.released) {
-      document.querySelectorAll('[data-launch-heading]').forEach(el => { el.textContent = 'The highway is open.'; });
-      document.querySelectorAll('[data-launch-faq]').forEach(el => { el.textContent = 'Wrong Way Highway has launched. Check your store listing for availability on your device.'; });
-      document.querySelectorAll('.developer-copy p').forEach(el => { if (el.querySelector('time')) el.textContent = 'Wrong Way Highway is out now. Thanks for taking a look at my game.'; });
-    }
     for (const [platform, setting] of Object.entries({ ios: config.ios, android: config.android })) {
       const link = document.querySelector(platform === 'ios' ? '[data-event="ios_details"]' : '[data-event="google_play"]');
       if (!link || !setting.released) continue;
@@ -24,7 +17,6 @@
       img.src = setting.badge;
       img.alt = platform === 'ios' ? 'Download on the App Store' : 'Get it on Google Play';
       link.setAttribute('aria-label', img.alt);
-      link.parentElement.querySelector('span').textContent = 'Available now';
     }
   }
 

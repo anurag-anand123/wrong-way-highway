@@ -2,7 +2,7 @@ WRONG WAY HIGHWAY — PRESS INFORMATION
 
 Developer: Anurag Anand / Enteriosoft
 Platforms: Android, iPhone, iPad
-Planned release: October 26, 2026
+Available now on the App Store and Google Play.
 Website: https://wrongwayhighway.com/
 Contact: anuraganand.enteriosoft@gmail.com
 
@@ -11,8 +11,7 @@ Wrong Way Highway is a mobile driving game about heading into oncoming traffic a
 Anurag Anand is the solo developer and founder of Enteriosoft. His earlier game, Extreme Balancer 3, has reached more than 50 million downloads.
 
 Google Play: https://play.google.com/store/apps/details?id=com.enteriosoft.wrongwayhighway
-TestFlight: https://testflight.apple.com/join/62ANbkVJ
-App Store pre-orders are not open yet.
+App Store: https://apps.apple.com/app/wrong-way-highway/id6815711517
 Gameplay: https://youtu.be/5j3gRj9Xhcs
 Instagram: https://www.instagram.com/anuraganand321/
 

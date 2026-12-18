@@ -20,6 +20,39 @@
     }
   }
 
+  // Lead with the visitor's own store on phones and tablets. iPadOS reports itself as a Mac.
+  const ua = navigator.userAgent;
+  const platform = /android/i.test(ua) ? 'android'
+    : (/iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) ? 'ios' : null;
+  const store = platform && config?.[platform]?.released ? config[platform] : null;
+  const badges = document.querySelector('.hero .store-badges');
+  const preferred = platform && badges?.querySelector(`[data-platform="${platform}"]`);
+  if (preferred) {
+    preferred.classList.add('is-preferred');
+    badges.dataset.detected = platform;
+    badges.prepend(preferred);
+  }
+
+  // Compact download bar for small screens, shown once the hero scrolls away.
+  const sticky = document.getElementById('sticky-download');
+  const hero = document.querySelector('.hero');
+  if (sticky && hero && 'IntersectionObserver' in window) {
+    const action = sticky.querySelector('.sticky-download-action');
+    if (store) {
+      action.href = store.url;
+      action.dataset.event = `sticky_${platform}`;
+      action.textContent = 'Download';
+      sticky.querySelector('span').textContent = platform === 'ios' ? 'On the App Store' : 'On Google Play';
+    }
+    sticky.hidden = false;
+    sticky.inert = true;
+    new IntersectionObserver(([entry]) => {
+      const show = !entry.isIntersecting;
+      sticky.classList.toggle('is-visible', show);
+      sticky.inert = !show;
+    }).observe(hero);
+  }
+
   const player = document.getElementById('gameplay-player');
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const toggle = document.getElementById('motion-toggle');

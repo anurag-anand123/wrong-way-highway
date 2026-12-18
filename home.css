@@ -705,3 +705,55 @@ main h3,
 .support-checklist li, .support-resources li { margin-block: 10px; }
 .support-faq { margin-top: 40px; }
 .support-page > section > h2 { line-height: 1.2; }
+
+/* Store actions live inside the hero so they sit above the fold. */
+.hero-banner .availability { padding: 0; margin: 26px auto 0; }
+.hero-banner .availability h2 {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 13px; font-weight: 650; letter-spacing: .12em; text-transform: uppercase;
+    line-height: 1.4; color: #dbe6f5;
+}
+.availability-row { display: flex; align-items: center; justify-content: center; gap: 28px; margin-top: 10px; }
+.hero-banner .store-badges { width: auto; margin: 0; padding: 8px; }
+.store-badges a { border-radius: 10px; transition: transform .15s ease; }
+.store-badges a:hover { transform: translateY(-2px); }
+.hero-banner .store-badges a:focus-visible { outline-color: #ffd84d; }
+.hero-banner .hero-credit { font-size: 15px; color: #e5edf8; margin-top: 20px; }
+.hero-banner .hero-credit strong { color: #ffd84d; font-weight: 700; }
+
+/* Desktop visitors can't install directly: offer a QR code instead. */
+.store-qr { display: none; margin: 0; align-items: center; gap: 12px; text-align: left; }
+.store-qr img { display: block; width: 84px; height: 84px; padding: 6px; background: #fff; border-radius: 10px; }
+.store-qr figcaption { max-width: 110px; font-size: 13px; line-height: 1.35; color: #dbe6f5; }
+@media (min-width: 900px) and (hover: hover) and (pointer: fine) {
+    .store-qr { display: flex; padding-left: 28px; border-left: 1px solid #ffffff33; }
+}
+
+/* On a phone, lead with the visitor's own store. */
+.store-badges[data-detected] a:not(.is-preferred) { order: 1; }
+.store-badges[data-detected] a:not(.is-preferred) img { height: 36px; opacity: .85; }
+.store-badges[data-detected] .is-preferred img { height: 56px; }
+.store-badges[data-detected] { flex-direction: column; gap: 10px; }
+
+/* Sticky download bar on small screens once the hero is out of view. */
+.sticky-download {
+    position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom));
+    z-index: 20; display: flex; align-items: center; gap: 12px;
+    padding: 10px 10px 10px 12px; border-radius: 16px;
+    background: #142033f2; color: #fff; box-shadow: 0 8px 28px #0006;
+    transform: translateY(calc(100% + 24px)); visibility: hidden;
+    transition: transform .25s ease, visibility .25s;
+}
+.sticky-download.is-visible { transform: none; visibility: visible; }
+.sticky-download img { width: 44px; height: 44px; border-radius: 10px; flex: none; }
+.sticky-download p { margin: 0; flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.25; }
+.sticky-download strong { font-family: "Jersey 10", Impact, sans-serif; font-weight: 400; font-size: 21px; letter-spacing: .02em; }
+.sticky-download span { font-size: 12px; color: #bac8d9; }
+.sticky-download-action {
+    flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px;
+    border-radius: 10px; background: #ffd84d; color: #142033; font-weight: 750; font-size: 15px; text-decoration: none;
+}
+.sticky-download-action:focus-visible { outline-color: #ffd84d; outline-offset: 3px; }
+@media (min-width: 701px) { .sticky-download { display: none !important; } }
+@media (max-width: 700px) { body:has(.sticky-download.is-visible) footer { padding-bottom: 88px; } }
+@media (prefers-reduced-motion: reduce) { .sticky-download, .store-badges a { transition: none; } }
